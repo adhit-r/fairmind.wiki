@@ -1,6 +1,21 @@
 # Good First Issues
 
-Welcome! These issues are perfect for getting started with FairMind. They're well-documented, have clear acceptance criteria, and include getting started instructions.
+Welcome to FairMind! These issues are perfect for getting started. They are well-documented, have clear acceptance criteria, and include detailed getting started instructions.
+
+## Why Contribute to FairMind?
+
+- **High Impact**: Help build ethical AI governance tools
+- **Learning Opportunity**: Work with modern tech stack (Next.js, FastAPI, TypeScript, Python)
+- **Clear Guidance**: Every issue includes step-by-step instructions
+- **Community Support**: Active maintainers ready to help
+- **Recognition**: Contributors are recognized in releases and documentation
+
+## Quick Links
+
+- [Contributing Guide](https://github.com/adhit-r/fairmind/wiki/Contributing) - Complete guide for contributors
+- [Development Setup](https://github.com/adhit-r/fairmind/wiki/Development-Setup) - Set up your environment
+- [GitHub Discussions](https://github.com/adhit-r/fairmind/discussions) - Ask questions and discuss
+- [View All Good First Issues](https://github.com/adhit-r/fairmind/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 ## Current Good First Issues
 
@@ -55,9 +70,29 @@ Welcome! These issues are perfect for getting started with FairMind. They're wel
 
 ## Need Help?
 
-- Comment on the issue
-- Check our [Contributing Guide](https://github.com/adhit-r/fairmind/wiki/Contributing)
-- Review [Development Setup](https://github.com/adhit-r/fairmind/wiki/Development-Setup)
+- **Comment on the issue** - Ask questions directly on the issue
+- **GitHub Discussions** - Join our [Q&A discussion](https://github.com/adhit-r/fairmind/discussions) or [Getting Started discussion](https://github.com/adhit-r/fairmind/discussions/136)
+- **Check our Guides**:
+  - [Contributing Guide](https://github.com/adhit-r/fairmind/wiki/Contributing)
+  - [Development Setup](https://github.com/adhit-r/fairmind/wiki/Development-Setup)
+- **Code of Conduct** - Review our [Code of Conduct](https://github.com/adhit-r/fairmind/blob/main/docs/CODE_OF_CONDUCT.md)
+
+## What Happens After You Contribute?
+
+- Your PR will be reviewed by maintainers
+- You will receive feedback and guidance
+- Once merged, you will be added to our contributors list
+- Your contribution will be recognized in release notes
+
+## Ready to Start?
+
+1. Pick an issue from the list above
+2. Read the issue description carefully
+3. Set up your development environment
+4. Create a branch and start coding
+5. Submit your PR
+
+**We are excited to see your contributions!**
 
 Happy contributing!
 
