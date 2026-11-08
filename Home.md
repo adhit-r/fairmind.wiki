@@ -1,206 +1,29 @@
-# FairMind Ethical AI Sandbox
+# FairMind
 
-Welcome to the **FairMind Ethical AI Sandbox** documentation! This wiki provides comprehensive guides, tutorials, and reference materials for using FairMind's ethical AI governance platform.
+FairMind is open-source agentic AI governance. It runs governance as workflows: an agent drafts the work steps, FairMind runs the evaluations, and a person approves or rejects at every gate. Every step lands on a hash-chained ledger, so who decided what, and on which evidence, can be checked later.
 
-## What is FairMind?
+FairMind is alpha software (November 2026). It helps a team prepare for review and shows an auditor the evidence. It does not certify compliance, and it never approves a release on its own.
 
-FairMind is a comprehensive ethical AI sandbox that provides **8 core features** for testing, monitoring, and governing AI models with a focus on fairness, security, and ethical compliance.
+## At a glance
 
-### Key Features
+- 90 agentic workflows in 21 packs across four pillars: Govern, Evaluate, Secure, Comply
+- 109 catalogue evaluations, of which 61 produce a result inside FairMind today
+- 51 frameworks with 539 requirements, linked through 29 common controls
+- A release gate that returns `go`, `conditional_go` or `no_go`
+- CLI, GitHub Action, Python SDK and MCP server
 
-| Feature | Description | Status |
-|---------|-------------|--------|
-| **Bias Detection** | Comprehensive fairness analysis with 5 bias metrics | ✅ Active |
-| **AI DNA Profiling** | Model signatures and lineage tracking | ✅ Active |
-| **AI Time Travel** | Historical and future analysis capabilities | ✅ Active |
-| **AI Circus** | Comprehensive testing suite | ✅ Active |
-| **OWASP AI Security** | All 10 security categories | ✅ Active |
-| **AI Ethics Observatory** | Ethics framework assessment | ✅ Active |
-| **AI Bill of Materials** | Component tracking and compliance | ✅ Active |
-| **Model Registry** | Lifecycle management and governance | ✅ Active |
+## Pages
 
-## Quick Start Guides
+- [[Feature-Status]]: what works, what is partial, and what is backend-only or frontend-only, with file evidence
+- [[Roadmap]]: Shipped, Now (Q4 2026), Next (Q1 2027) and Later
+- [[Architecture]]: the systems in the repository and how they connect
+- [[Development-Setup]]: run the backend and frontend locally
+- [[Contributing]]: how to pick up an issue and open a pull request
 
-### For Developers
-- **[Getting Started](./Getting-Started.md)** - Set up your development environment
-- **[Installation Guide](./Installation-Guide.md)** - Install FairMind locally
-- **[API Reference](./API-Reference.md)** - Complete API documentation
-- **[Testing Guide](./Testing-Guide.md)** - Run comprehensive tests
+## Links
 
-### For Users
-- **[User Guide](./User-Guide.md)** - How to use FairMind features
-- **[Dashboard Overview](./Dashboard-Overview.md)** - Understanding the interface
-- **[Model Upload](./Model-Upload.md)** - Upload and register models
-- **[Bias Detection](./Bias-Detection.md)** - Analyze model bias
-
-### For Administrators
-- **[Deployment Guide](./Deployment-Guide.md)** - Deploy to production
-- **[Configuration](./Configuration.md)** - System configuration
-- **[Monitoring](./Monitoring.md)** - System monitoring and alerts
-- **[Security](./Security.md)** - Security best practices
-
-## Testing & Validation
-
-### Comprehensive Testing Suite
-FairMind includes a complete testing infrastructure with:
-
-| Metric | Value | Status |
-|--------|-------|--------|
-| **Models Tested** | 11 (3 traditional ML + 8 LLM) | ✅ Complete |
-| **Feature Coverage** | 100% (All 8 features) | ✅ Complete |
-| **Tooling** | UV (Python) + Bun (JavaScript) | ✅ Modern |
-| **Deployment** | Railway + Netlify | ✅ Production Ready |
-
-### Test Results
-- **[Testing Summary](./Testing-Summary.md)** - Complete testing achievements
-- **[Performance Metrics](./Performance-Metrics.md)** - System performance data
-- **[Model Validation](./Model-Validation.md)** - Model testing results
-- **[Security Assessment](./Security-Assessment.md)** - Security testing results
-
-## Technology Stack
-
-### Backend (Python + UV)
-| Component | Purpose | Status |
-|-----------|---------|--------|
-| **FastAPI** | Modern, fast web framework | ✅ Active |
-| **scikit-learn** | Traditional ML algorithms | ✅ Active |
-| **transformers** | Hugging Face transformers for LLM support | ✅ Active |
-| **pytest** | Comprehensive testing framework | ✅ Active |
-
-### Frontend (JavaScript + Bun)
-| Component | Purpose | Status |
-|-----------|---------|--------|
-| **Next.js 14** | React framework with App Router | ✅ Active |
-| **Tailwind CSS** | Utility-first styling | ✅ Active |
-| **TypeScript** | Type-safe development | ✅ Active |
-| **Terminal-inspired UI** | Modern, accessible design | ✅ Active |
-
-### Infrastructure
-| Service | Purpose | URL |
-|---------|---------|-----|
-| **Railway** | Backend deployment | api.fairmind.xyz |
-| **Netlify** | Frontend deployment | app-demo.fairmind.xyz |
-| **GitHub** | Version control and collaboration | github.com/adhit-r/fairmind |
-
-## Documentation Structure
-
-### User Documentation
-- **[User Guide](./User-Guide.md)**
-- **[Feature Guides](./Feature-Guides/)**
-- **[Tutorials](./Tutorials/)**
-- **[FAQ](./FAQ.md)**
-
-### Developer Documentation
-- **[API Reference](./API-Reference.md)**
-- **[Architecture](./Architecture.md)**
-- **[Contributing](./Contributing.md)**
-- **[Testing](./Testing.md)**
-
-### Administrator Documentation
-- **[Deployment](./Deployment.md)**
-- **[Configuration](./Configuration.md)**
-- **[Monitoring](./Monitoring.md)**
-- **[Troubleshooting](./Troubleshooting.md)**
-
-## Feature Guides
-
-### Core Features
-- **[Bias Detection](./Features/Bias-Detection.md)**
-- **[Security Testing](./Features/Security-Testing.md)**
-- **[Model Registry](./Features/Model-Registry.md)**
-- **[AI BOM](./Features/AI-BOM.md)**
-
-### Advanced Features
-- **[AI DNA Profiling](./Features/AI-DNA-Profiling.md)**
-- **[AI Time Travel](./Features/AI-Time-Travel.md)**
-- **[AI Circus](./Features/AI-Circus.md)**
-- **[Ethics Observatory](./Features/Ethics-Observatory.md)**
-
-## Development
-
-### Setup & Installation
-- **[Development Setup](./Development/Setup.md)**
-- **[Environment Configuration](./Development/Environment.md)**
-- **[Dependencies](./Development/Dependencies.md)**
-- **[IDE Configuration](./Development/IDE.md)**
-
-### Testing & Quality
-- **[Testing Framework](./Development/Testing.md)**
-- **[Code Quality](./Development/Code-Quality.md)**
-- **[Performance Testing](./Development/Performance.md)**
-- **[Security Testing](./Development/Security.md)**
-
-### Deployment
-- **[Local Development](./Development/Local.md)**
-- **[Staging Deployment](./Development/Staging.md)**
-- **[Production Deployment](./Development/Production.md)**
-- **[CI/CD Pipeline](./Development/CI-CD.md)**
-
-## Performance & Monitoring
-
-### System Metrics
-- **[Performance Benchmarks](./Performance/Benchmarks.md)**
-- **[Response Times](./Performance/Response-Times.md)**
-- **[Scalability](./Performance/Scalability.md)**
-- **[Resource Usage](./Performance/Resources.md)**
-
-### Monitoring & Alerting
-- **[System Monitoring](./Monitoring/System.md)**
-- **[Application Monitoring](./Monitoring/Application.md)**
-- **[Error Tracking](./Monitoring/Errors.md)**
-- **[Alert Configuration](./Monitoring/Alerts.md)**
-
-## Security
-
-### Security Features
-- **[OWASP AI Security](./Security/OWASP.md)**
-- **[Authentication](./Security/Authentication.md)**
-- **[Authorization](./Security/Authorization.md)**
-- **[Data Protection](./Security/Data-Protection.md)**
-
-### Compliance
-- **[GDPR Compliance](./Security/GDPR.md)**
-- **[NIST AI RMF](./Security/NIST.md)**
-- **[SOC 2](./Security/SOC2.md)**
-- **[Audit Trail](./Security/Audit.md)**
-
-## Contributing
-
-### Getting Started
-- **[Contributing Guide](./Contributing/Guide.md)**
-- **[Code of Conduct](./Contributing/Code-of-Conduct.md)**
-- **[Development Workflow](./Contributing/Workflow.md)**
-- **[Pull Request Process](./Contributing/Pull-Requests.md)**
-
-### Development Guidelines
-- **[Code Standards](./Contributing/Code-Standards.md)**
-- **[Testing Requirements](./Contributing/Testing.md)**
-- **[Documentation Standards](./Contributing/Documentation.md)**
-- **[Review Process](./Contributing/Review.md)**
-
-## Support
-
-### Getting Help
-- **[FAQ](./Support/FAQ.md)**
-- **[Troubleshooting](./Support/Troubleshooting.md)**
-- **[Common Issues](./Support/Common-Issues.md)**
-- **[Contact Support](./Support/Contact.md)**
-
-### Resources
-- **[Community](./Support/Community.md)**
-- **[Training Materials](./Support/Training.md)**
-- **[Video Tutorials](./Support/Videos.md)**
-- **[Blog Posts](./Support/Blog.md)**
-
-## Legal & Compliance
-
-- **[License](./Legal/License.md)**
-- **[Privacy Policy](./Legal/Privacy.md)**
-- **[Terms of Service](./Legal/Terms.md)**
-- **[Data Processing](./Legal/Data-Processing.md)**
-
----
-
-**Welcome to FairMind - The Future of Ethical AI Governance!**
-
-*Built with modern tooling (UV + Bun) for responsible AI development.*
+- Repository: https://github.com/adhit-r/fairmind
+- Website: https://fairmind.xyz
+- Docs: https://docs.fairmind.xyz
+- Claim boundary for the signed-evidence control plane: `docs/STATUS.md`
+- Discussions: https://github.com/adhit-r/fairmind/discussions

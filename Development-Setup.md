@@ -1,129 +1,64 @@
-# Development Setup
-
-This guide will help you set up your development environment for FairMind.
+# Getting Started
 
 ## Prerequisites
 
-- **Node.js**: v18+ (we use `bun` but Node.js works too)
-- **Python**: 3.10+ (for backend)
-- **Git**: Latest version
-- **Database**: PostgreSQL (or use Docker)
+- Python 3.11+ and [uv](https://docs.astral.sh/uv/)
+- Node.js 20+ and npm
+- PostgreSQL (the backend is PostgreSQL only)
+- Git
 
-## Quick Start
-
-### 1. Clone the Repository
+## 1. Clone
 
 ```bash
-git clone https://github.com/adhit-r/fairmind.git
+git clone https://github.com/<your-username>/fairmind.git
 cd fairmind
+git remote add upstream https://github.com/adhit-r/fairmind.git
 ```
 
-### 2. Frontend Setup
-
-```bash
-cd apps/frontend-new
-bun install  # or npm install
-bun dev      # or npm run dev
-```
-
-Frontend will be available at `http://localhost:1111`
-
-### 3. Backend Setup
+## 2. Backend
 
 ```bash
 cd apps/backend
-uv venv  # Create virtual environment
-source venv/bin/activate  # or venv\Scripts\activate on Windows
-uv pip install -r requirements.txt
-python main.py
+cp config/env.example .env
+# set DATABASE_URL in .env to a PostgreSQL URL you own
+uv sync
+uv run python scripts/setup_db.py          # create the schema and load reference data
+uv run fastapi dev api/main.py             # or: uv run uvicorn api.main:app --reload --port 8000
 ```
 
-Backend will be available at `http://localhost:8000`
+`setup_db.py` is safe to re-run. `uv run python scripts/setup_db.py verify` checks the schema without changing it. It loads reference data only; users and organizations come from signing up in the app.
 
-## Project Structure
+The API docs are at http://localhost:8000/docs.
 
-```
-fairmind/
-├── apps/
-│   ├── frontend-new/    # Next.js frontend
-│   ├── backend/         # FastAPI backend
-│   └── ml/              # ML models and scripts
-├── docs/                # Documentation
-└── archive/             # Archived files
-```
+## 3. Frontend
 
-## Development Tools
+In a second terminal:
 
-### Frontend
-- **Framework**: Next.js 14+
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Package Manager**: Bun (or npm)
-
-### Backend
-- **Framework**: FastAPI
-- **Language**: Python 3.10+
-- **Package Manager**: uv (or pip)
-
-## Running Tests
-
-### Frontend Tests
 ```bash
-cd apps/frontend-new
-bun test
+cd apps/frontend
+echo "BACKEND_INTERNAL_URL=http://localhost:8000" > .env.local
+npm install
+npm run dev
 ```
 
-### Backend Tests
+The app runs at http://localhost:1111. Create an account on the register page and sign in.
+
+## 4. Tests
+
 ```bash
+# Backend: needs a PostgreSQL server the tests may create and drop databases on
 cd apps/backend
-pytest
+FAIRMIND_TEST_POSTGRES_URL=postgresql://... uv run pytest
+
+# Frontend (run `npx playwright install` once first)
+cd apps/frontend
+npm run test
 ```
 
-### E2E Tests
-```bash
-cd apps/frontend-new
-bun test:e2e
-```
+Never point `FAIRMIND_TEST_POSTGRES_URL` or a test run at a production database.
 
-## Environment Variables
+## Next steps
 
-Create `.env` files in respective directories:
-
-### Frontend (.env.local)
-```
-NEXT_PUBLIC_API_URL=http://localhost:8000
-```
-
-### Backend (.env)
-```
-DATABASE_URL=postgresql://user:password@localhost/fairmind
-SECRET_KEY=your-secret-key
-```
-
-## Common Issues
-
-### Port Already in Use
-- Change port in `next.config.js` or `main.py`
-- Or kill the process using the port
-
-### Database Connection
-- Make sure PostgreSQL is running
-- Check DATABASE_URL in .env
-- Run migrations if needed
-
-### Dependencies
-- Delete `node_modules` and reinstall
-- Clear cache: `bun pm cache rm` or `npm cache clean`
-
-## Getting Help
-
-- Check existing issues
-- Ask in GitHub Discussions
-- Review documentation in `docs/` folder
-
-## Next Steps
-
-- Read [Contributing Guide](https://github.com/adhit-r/fairmind/wiki/Contributing)
-- Check [Good First Issues](https://github.com/adhit-r/fairmind/wiki/Good-First-Issues)
-- Join our community!
-
+- Read [[Architecture]] for the layout.
+- Check [[Feature-Status]] before you build on a page, because some older pages call endpoints that do not exist.
+- See [[Contributing]] to pick up an issue.
